@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarClock, Mail, School, Timer, UserRound } from "lucide-react";
 import { PageHeader, Panel } from "@/components/admin/ui";
+import { DeleteResponse } from "@/components/admin/delete-response";
+import { deleteResponse } from "@/app/admin/responses/actions";
 import { SetupNotice } from "@/components/site/setup-notice";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,7 +20,7 @@ export default async function ResponseDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  await requireAdmin();
+  const session = await requireAdmin();
   const { id } = await params;
 
   if (!isSupabaseConfigured()) {
@@ -133,6 +135,19 @@ export default async function ResponseDetailPage({
         strings from the source form — no numeric conversion is applied here.
         {sectionById.size === 0 && " This survey has no section blocks."}
       </p>
+
+      {/* Kept at the foot of the page, well away from the navigation: a
+          destructive control should take a deliberate scroll to reach. */}
+      <div className="mt-10 border-t border-border pt-6">
+        <DeleteResponse
+          responseId={response.id}
+          email={response.email}
+          fullName={response.full_name}
+          answerCount={answeredCount}
+          canManage={session.canManage}
+          onDelete={deleteResponse}
+        />
+      </div>
     </>
   );
 }
