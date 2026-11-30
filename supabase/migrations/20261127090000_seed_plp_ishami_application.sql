@@ -20,7 +20,7 @@ do $seed$
 declare
   v_survey  uuid;
   v_locked  boolean;
-  v_section uuid;
+  v_section uuid; 
   v_order   integer := 0;
 begin
   select id, is_locked into v_survey, v_locked

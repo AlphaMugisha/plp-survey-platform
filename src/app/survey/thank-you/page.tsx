@@ -5,7 +5,7 @@ import { SuccessSeal } from "@/components/survey/success-seal";
 import { Button } from "@/components/ui/button";
 import { LogoMark } from "@/components/brand/logo";
 import { surveySource, headerParagraphs } from "@/lib/survey/source";
-import { labels } from "@/lib/survey/framing";
+import { isApplication, labels } from "@/lib/survey/framing";
 
 export const metadata: Metadata = {
   title: "Thank you",
@@ -41,9 +41,11 @@ export default function ThankYouPage() {
             </p>
 
             <div className="mt-8 space-y-3 text-left">
+              {/* "Response received" only repeated the heading above it; what
+                  the reader needs here is who to go to next. */}
               <Assurance
                 icon={<ShieldCheck className="size-[1.125rem]" aria-hidden="true" />}
-                title="Response received"
+                title={isApplication ? "What happens next" : "Response received"}
                 body={labels.successBody}
               />
               <Assurance

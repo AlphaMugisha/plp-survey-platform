@@ -196,3 +196,20 @@ describe("the confirmation screen does not welcome an applicant in", () => {
     expect(source).toContain("confirmation: surveySource.confirmation_message,");
   });
 });
+
+describe("the confirmation names who to contact", () => {
+  it("tells the applicant who to go to for further response", () => {
+    expect(labels.successBody).toMatch(/Ishimwe Kenny Kelvin/u);
+    expect(labels.successBody).toMatch(/further response/iu);
+  });
+
+  it("keeps the contact in the deployment file, not in the code", () => {
+    // So the name changes without a code change when the coordinator changes.
+    const page = readFileSync(
+      join(srcDir, "app", "survey", "thank-you", "page.tsx"),
+      "utf8",
+    );
+    expect(page).not.toContain("Ishimwe");
+    expect(page).toContain("labels.successBody");
+  });
+});
